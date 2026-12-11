@@ -86,6 +86,7 @@ export const getPersonStructuredData = () => ({
   mainEntity: {
     "@type": "Person",
     name: person.name,
+    alternateName: "Pravin Viswa",
     jobTitle: person.role,
     address: {
       "@type": "PostalAddress",

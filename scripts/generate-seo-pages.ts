@@ -91,6 +91,7 @@ await copyFile(
 const indexableUrls = [
   ...seoPages.filter((page) => !page.noindex).map((page) => getCanonicalUrl(page.path)),
   `${SITE_URL}/resume/`,
+  `${SITE_URL}/assets/Resume_PV.pdf`,
 ];
 const urlEntries = indexableUrls.map((url) => `  <url><loc>${url}</loc></url>`).join("\n");
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urlEntries}\n</urlset>\n`;
