@@ -13,7 +13,7 @@ export const links = {
   linkedin: "https://www.linkedin.com/in/pravin-viswanathan/",
   email: "mailto:pravinviswa761@gmail.com",
   emailLabel: "pravinviswa761@gmail.com",
-  resume: "https://pravinviswa.github.io/resume",
+  resumePdf: "/assets/Resume_PV.pdf",
 };
 
 export const focus = ["Full Stack", "Backend", "System Design", "AI / ML", "Cloud"];

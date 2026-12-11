@@ -46,6 +46,17 @@ test.describe("keyboard", () => {
   });
 });
 
+test("Resume action downloads the PDF, not the resume page", async ({ page }) => {
+  await settle(page, "/planets/about");
+  await page.keyboard.press(" ");
+  const resumeLink = page.getByRole("link", { name: "Resume" });
+  await expect(resumeLink).toHaveAttribute("href", /\/assets\/Resume_PV\.pdf$/);
+  const downloadPromise = page.waitForEvent("download");
+  await resumeLink.click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toMatch(/\.pdf$/i);
+});
+
 test.describe("settings restores page controls", () => {
   test("planet: keys blocked while open, work after close, focus returns", async ({ page }) => {
     await settle(page, "/planets/about");

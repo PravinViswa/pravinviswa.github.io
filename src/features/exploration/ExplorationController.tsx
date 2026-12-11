@@ -336,7 +336,7 @@ const MapOverlay = ({ current, inCockpit = false, onPick, onOrbit, onGalaxy, onC
         </ul>
         <div className="mt-3 flex gap-2">
           <button onClick={onOrbit} className="flex-1 border border-primary/40 py-2 text-foreground/85 hover:text-primary hover:border-primary inline-flex items-center justify-center gap-1.5" aria-label="Return to orbit" title="Return to orbit"><Orbit className="h-3.5 w-3.5" aria-hidden />{!compact && "Return to orbit"}</button>
-          <a href={links.resume} target="_blank" rel="noreferrer" download className="flex-1 inline-flex items-center justify-center gap-1.5 border border-border py-2 text-muted-foreground hover:text-primary hover:border-primary"><Download className="h-3.5 w-3.5" aria-hidden />{compact ? <span className="sr-only">Resume</span> : "Resume"}</a>
+          <a href={links.resumePdf} download="Pravin_Viswa_Resume.pdf" className="flex-1 inline-flex items-center justify-center gap-1.5 border border-border py-2 text-muted-foreground hover:text-primary hover:border-primary"><Download className="h-3.5 w-3.5" aria-hidden />{compact ? <span className="sr-only">Resume</span> : "Resume"}</a>
           <button onClick={onGalaxy} className="flex-1 border border-border py-2 text-muted-foreground hover:text-primary hover:border-primary inline-flex items-center justify-center gap-1.5" aria-label="Return to Earth" title="Return to Earth"><Globe2 className="h-3.5 w-3.5" aria-hidden />{!compact && "Return to Earth"}</button>
         </div>
       </FitBox></div>
