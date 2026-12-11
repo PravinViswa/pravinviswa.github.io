@@ -59,7 +59,7 @@ const CaseStudy = () => {
         {(p.repo || p.live) && (
           <div className="mt-10 flex flex-wrap gap-3">
             {p.repo && <a href={p.repo} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-border font-mono text-xs uppercase tracking-[0.14em] hover:border-foreground">GitHub <ArrowUpRight size={14} /></a>}
-            {p.live && <a href={p.live} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-foreground text-background font-mono text-xs uppercase tracking-[0.14em]">Live demo <ArrowUpRight size={14} /></a>}
+            {p.live && <a href={p.live} target="_blank" rel="noopener noreferrer" aria-label={`${p.name}: Open hosted project (opens in a new tab)`} className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-foreground text-background font-mono text-xs uppercase tracking-[0.14em]">Open hosted project <ArrowUpRight size={14} /></a>}
           </div>
         )}
         <ol className="mt-28 border-t border-border">

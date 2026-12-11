@@ -57,6 +57,33 @@ test("Resume action downloads the PDF, not the resume page", async ({ page }) =>
   expect(download.suggestedFilename()).toMatch(/\.pdf$/i);
 });
 
+test("project details link to hosted projects and repositories in new tabs", async ({ page }) => {
+  await page.goto("/lab/2048");
+  const hostedProject = page.getByRole("link", { name: "2048: Open hosted project (opens in a new tab)" });
+  await expect(hostedProject).toHaveAttribute("href", "https://pravinviswa.github.io/Project-10/");
+  await expect(hostedProject).toHaveAttribute("target", "_blank");
+  const sourceCode = page.getByRole("link", { name: "GitHub" });
+  await expect(sourceCode).toHaveAttribute("href", "https://github.com/PravinViswa/Project-10");
+  await expect(sourceCode).toHaveAttribute("target", "_blank");
+
+  await page.goto("/lab/closet-connect");
+  await expect(page.getByRole("heading", { name: "Closet Connect" })).toBeVisible();
+  const closetConnectRepo = page.getByRole("link", { name: "GitHub" });
+  await expect(closetConnectRepo).toHaveAttribute("href", "https://github.com/PravinViswa/Project-11");
+  await expect(closetConnectRepo).toHaveAttribute("target", "_blank");
+  await expect(page.getByRole("link", { name: /Open hosted project/ })).toHaveCount(0);
+});
+
+test("Lab project links open the configured demo and source in new tabs", async ({ page }) => {
+  await page.goto("/planets/lab");
+  const hostedProject = page.getByRole("link", { name: "2048: Open hosted project (opens in a new tab)" });
+  await expect(hostedProject).toHaveAttribute("href", "https://pravinviswa.github.io/Project-10/");
+  await expect(hostedProject).toHaveAttribute("target", "_blank");
+  const closetConnectRepo = page.getByRole("link", { name: "Closet Connect: Source code (opens in a new tab)" });
+  await expect(closetConnectRepo).toHaveAttribute("href", "https://github.com/PravinViswa/Project-11");
+  await expect(closetConnectRepo).toHaveAttribute("target", "_blank");
+});
+
 test.describe("settings restores page controls", () => {
   test("planet: keys blocked while open, work after close, focus returns", async ({ page }) => {
     await settle(page, "/planets/about");

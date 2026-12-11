@@ -41,7 +41,7 @@ const LabPlanet = () => (
               )}
               {(p.live || p.repo || p.guide) && (
                 <div className="mt-6 flex flex-wrap gap-3">
-                  {[{ h: p.live, t: "Live demo" }, { h: p.repo, t: "Source code" }, { h: p.guide, t: "User guide" }].filter((x) => x.h).map((x) => (
+                  {[{ h: p.live, t: "Open hosted project" }, { h: p.repo, t: "Source code" }, { h: p.guide, t: "User guide" }].filter((x) => x.h).map((x) => (
                     <a key={x.t} href={x.h} target="_blank" rel="noopener noreferrer" aria-label={`${p.name}: ${x.t} (opens in a new tab)`} className={`${mono} inline-flex min-h-[44px] items-center gap-1 border border-border px-3 text-foreground/75 hover:border-primary hover:text-primary`}>{x.t} <ArrowUpRight size={12} /></a>
                   ))}
                 </div>

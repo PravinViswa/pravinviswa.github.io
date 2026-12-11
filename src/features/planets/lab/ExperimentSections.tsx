@@ -123,6 +123,12 @@ const WorkPiece = ({ p, i, go }: { p: Project; i: number; go: (e: MouseEvent<HTM
           Case study <ArrowUpRight size={14} className="group-hover:rotate-45 transition-transform" />
         </span>
       </a>
+      {(p.live || p.repo) && (
+        <div className="mt-4 flex flex-wrap gap-3">
+          {p.live && <a href={p.live} target="_blank" rel="noopener noreferrer" aria-label={`${p.name}: Open hosted project (opens in a new tab)`} className="inline-flex min-h-[40px] items-center gap-1 border border-border px-3 font-mono text-[0.6rem] uppercase tracking-[0.12em] hover:border-primary">Open hosted project <ArrowUpRight size={12} /></a>}
+          {p.repo && <a href={p.repo} target="_blank" rel="noopener noreferrer" aria-label={`${p.name}: Source code (opens in a new tab)`} className="inline-flex min-h-[40px] items-center gap-1 border border-border px-3 font-mono text-[0.6rem] uppercase tracking-[0.12em] hover:border-primary">Source code <ArrowUpRight size={12} /></a>}
+        </div>
+      )}
     </article>
   );
 };
@@ -175,23 +181,30 @@ export const Lab = () => {
         </h2>
         <div className="flex flex-wrap gap-6 sm:gap-10 justify-center">
           {personal.map((p, i) => (
-            <a
-              key={p.slug}
-              href={`/lab/${p.slug}`}
-              onClick={(e) => go(e, p)}
-              data-cursor="Open"
-              className={`group relative w-[15rem] sm:w-[17rem] aspect-square border border-border bg-background p-5 flex flex-col justify-between ${tilt[i % tilt.length]} hover:rotate-0 hover:-translate-y-2 hover:border-primary/60 transition-all duration-500 ${i % 2 ? "sm:mt-14" : ""}`}
-            >
-              <div className="flex justify-between">
-                <span className="font-mono text-[0.6rem] uppercase tracking-[0.16em] text-primary">#{String(i + 1).padStart(3, "0")}</span>
-                <ArrowUpRight size={14} className="text-muted-foreground group-hover:text-primary group-hover:rotate-45 transition-all" />
-              </div>
-              <p className="font-mono text-[0.55rem] uppercase tracking-[0.16em] text-muted-foreground/70">{p.arch.map((r) => r.join("/")).join(" → ")}</p>
-              <div>
-                <h3 className="text-2xl font-semibold tracking-[-0.04em] uppercase leading-none">{p.name}</h3>
-                <p className="mt-2 text-xs text-muted-foreground">{p.line}</p>
-              </div>
-            </a>
+            <div key={p.slug} className={`w-[15rem] sm:w-[17rem] ${i % 2 ? "sm:mt-14" : ""}`}>
+              <a
+                href={`/lab/${p.slug}`}
+                onClick={(e) => go(e, p)}
+                data-cursor="Open"
+                className={`group relative aspect-square border border-border bg-background p-5 flex flex-col justify-between ${tilt[i % tilt.length]} hover:rotate-0 hover:-translate-y-2 hover:border-primary/60 transition-all duration-500`}
+              >
+                <div className="flex justify-between">
+                  <span className="font-mono text-[0.6rem] uppercase tracking-[0.16em] text-primary">#{String(i + 1).padStart(3, "0")}</span>
+                  <ArrowUpRight size={14} className="text-muted-foreground group-hover:text-primary group-hover:rotate-45 transition-all" />
+                </div>
+                <p className="font-mono text-[0.55rem] uppercase tracking-[0.16em] text-muted-foreground/70">{p.arch.map((r) => r.join("/")).join(" → ")}</p>
+                <div>
+                  <h3 className="text-2xl font-semibold tracking-[-0.04em] uppercase leading-none">{p.name}</h3>
+                  <p className="mt-2 text-xs text-muted-foreground">{p.line}</p>
+                </div>
+              </a>
+              {(p.live || p.repo) && (
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {p.live && <a href={p.live} target="_blank" rel="noopener noreferrer" aria-label={`${p.name}: Open hosted project (opens in a new tab)`} className="inline-flex min-h-[40px] items-center gap-1 border border-border px-2.5 font-mono text-[0.54rem] uppercase tracking-[0.1em] hover:border-primary">Open hosted project <ArrowUpRight size={11} /></a>}
+                  {p.repo && <a href={p.repo} target="_blank" rel="noopener noreferrer" aria-label={`${p.name}: Source code (opens in a new tab)`} className="inline-flex min-h-[40px] items-center gap-1 border border-border px-2.5 font-mono text-[0.54rem] uppercase tracking-[0.1em] hover:border-primary">Source code <ArrowUpRight size={11} /></a>}
+                </div>
+              )}
+            </div>
           ))}
         </div>
       </div>
