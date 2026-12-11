@@ -10,6 +10,7 @@ import { Footer } from "@/features/planets/lab/ExperimentSections";
 import { Chip, Label, MaskLines, Reveal } from "@/features/planets/lab/experimentPrimitives";
 import SystemGraph from "@/features/planets/lab/ExperimentGraph";
 import NotFound from "@/app/not-found";
+import { getSeoPage, getCanonicalUrl, shareImage } from "@/data/seo";
 
 const Pending = () => <p className="text-muted-foreground italic font-display text-2xl">Write-up coming soon.</p>;
 
@@ -18,6 +19,7 @@ const CaseStudy = () => {
   const reduce = useReducedMotion();
   const p = allProjects.find((x) => x.slug === slug);
   if (!p) return <NotFound />;
+  const seo = getSeoPage(`/lab/${p.slug}`);
 
   const list = (xs?: string[]) => xs?.length ? <ul className="space-y-3">{xs.map((d) => <li key={d} className="flex gap-3"><span className="text-primary">—</span>{d}</li>)}</ul> : null;
   const steps = [
@@ -31,7 +33,19 @@ const CaseStudy = () => {
 
   return (
     <motion.div initial={reduce ? false : { backgroundColor: "hsl(var(--card))" }} animate={{ backgroundColor: "hsl(var(--background))" }} transition={{ duration: 0.9 }} className="grain min-h-screen bg-background text-foreground">
-      <Helmet><title>{`${p.name} | Pravin Viswa | Portfolio`}</title></Helmet>
+      <Helmet>
+        <title>{seo.title}</title>
+        <meta name="description" content={seo.description} />
+        <link rel="canonical" href={getCanonicalUrl(seo.path)} />
+        <meta property="og:title" content={seo.title} />
+        <meta property="og:description" content={seo.description} />
+        <meta property="og:url" content={getCanonicalUrl(`/lab/${p.slug}`)} />
+        <meta property="og:image" content={shareImage} />
+        <meta name="twitter:url" content={getCanonicalUrl(seo.path)} />
+        <meta name="twitter:title" content={seo.title} />
+        <meta name="twitter:description" content={seo.description} />
+        <meta name="twitter:image" content={shareImage} />
+      </Helmet>
       <Starfield />
       <Cursor />
       <Navigation />

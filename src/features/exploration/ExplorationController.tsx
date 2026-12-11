@@ -26,6 +26,7 @@ import { viewSize } from "@/lib/orientation";
 import { useWindscreenRect } from "@/hooks/useWindscreenRect";
 import FitBox from "@/components/cockpit/FitBox";
 import PlanetBeyond from "@/components/planets/PlanetBeyond";
+import { getSeoPage, getCanonicalUrl, shareImage } from "@/data/seo";
 
 type Stage = "boot" | "cockpit" | "system" | "travel" | "planet" | "toOrbit" | "toEarth";
 
@@ -147,15 +148,24 @@ const Experience = () => {
 
   const inSpace = stage === "system" || stage === "planet" || stage === "travel" || stage === "toOrbit";
   const where = stage === "planet" && target ? planetById(target).name : stage === "travel" ? "In transit" : "Universe of PV";
+  const pageSeo = stage === "planet" && target ? getSeoPage(`/planets/${target}`) : null;
 
   return (
     <div className="fixed inset-0 overflow-hidden bg-background text-foreground">
       <SpaceCanvas />
-      {stage === "planet" && target && (
+      {pageSeo && (
         <Helmet>
-          <title>{`${planetById(target).name} — Pravin Viswa · Universe of PV`}</title>
-          <meta name="description" content={`${planetById(target).name}: ${planetById(target).label}. Part of Pravin Viswa's Universe of PV.`} />
-          <link rel="canonical" href={`https://pravinviswa.lovable.app/planets/${target}`} />
+          <title>{pageSeo.title}</title>
+          <meta name="description" content={pageSeo.description} />
+          <link rel="canonical" href={getCanonicalUrl(pageSeo.path)} />
+          <meta property="og:title" content={pageSeo.title} />
+          <meta property="og:description" content={pageSeo.description} />
+          <meta property="og:url" content={getCanonicalUrl(pageSeo.path)} />
+          <meta property="og:image" content={shareImage} />
+          <meta name="twitter:url" content={getCanonicalUrl(pageSeo.path)} />
+          <meta name="twitter:title" content={pageSeo.title} />
+          <meta name="twitter:description" content={pageSeo.description} />
+          <meta name="twitter:image" content={shareImage} />
         </Helmet>
       )}
       {stage !== "cockpit" && <SoundToggle />}
